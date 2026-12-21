@@ -1,3 +1,8 @@
+# Unreleased / Noch nicht veröffentlicht
+
+- Hover over a portrait in expanded or mini view to highlight its token on the current canvas using Foundry's native hover presentation. Clear on leave, carousel redraw and canvas teardown. Respect player visibility.
+- Hover über ein Porträt in Groß- oder Miniansicht hebt den zugehörigen Token auf der aktuellen Szene hervor. Entfernen bei Verlassen, Neuzeichnen und Szenenabbau; Sichtbarkeit für Spieler wird berücksichtigt.
+
 # Simple Combat Carousel 2.2.1
 
 Released / Veröffentlicht: 2026-11-28.

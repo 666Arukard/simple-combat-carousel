@@ -1,10 +1,12 @@
 import { canEndTurn, carouselRows, healthState, healthThresholds, hasHealthOverlay } from "./model.js";
 import { t, localizeModuleSettings } from "./i18n.js";
+import { createPortraitHover } from "./portrait-hover.js";
 import { contextActions, runContextAction, openCombatantSheet, portraitMenuOptions, addPortraitMenuEntries } from "./context-actions.js";
 
 const ID = "rpg-suite-combat-carousel";
 let root, busy = false, scheduled = false;
 let contextMenu, contextListeners;
+const portraitHover = createPortraitHover(() => game, () => globalThis.canvas);
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -39,6 +41,8 @@ function closeContextMenu() {
 
 function bindContextMenu(element, combat, portrait) {
   if (portrait.placeholder) return;
+  element.addEventListener("mouseenter", event => portraitHover.enter(combat.id, portrait.id, event));
+  element.addEventListener("mouseleave", event => portraitHover.clear(event));
   element.tabIndex = 0;
   let openingSheet = false;
   element.addEventListener("dblclick", async event => {
@@ -97,6 +101,7 @@ function bindContextMenu(element, combat, portrait) {
 }
 
 function render() {
+  portraitHover.clear();
   closeContextMenu();
   root?.remove(); root = null;
   const combat = game.combat;
@@ -222,4 +227,5 @@ Hooks.once("ready", () => {
   for (const hook of ["createCombat", "updateCombat", "deleteCombat", "createCombatant", "updateCombatant", "deleteCombatant", "updateActor", "updateToken", "createActiveEffect", "updateActiveEffect", "deleteActiveEffect", "canvasReady", "renderCombatTracker", "updateUser"])
     Hooks.on(hook, schedule);
   render();
+  Hooks.on("canvasTearDown", () => portraitHover.clear());
 });

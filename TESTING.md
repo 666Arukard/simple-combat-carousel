@@ -1,5 +1,7 @@
 # Verification record
 
+- Unreleased: portrait hover in full and mini views uses native Token hover handlers. Automated checks cover cleanup, existing hover, stale combat, missing/deleted tokens, scene and player visibility restrictions. Live Foundry hover test pending.
+
 - 2026-11-22: Daniel confirmed all suggested 2.0.0 practical checks (double-click sheets, image source, separate start visibility, turn progression, context menu and initiative buttons). Individual portrait overrides and configurable HP thresholds are new for unreleased 2.1.0 and need a final live check.
 
 - 2026-11-21: Daniel confirmed successful GM and player testing of 0.1.4 on Foundry VTT 14.370.
