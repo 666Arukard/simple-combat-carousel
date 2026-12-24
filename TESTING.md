@@ -1,5 +1,7 @@
 # Verification record
 
+- 2026-12-24: Prepared 2.3.0 for testing. DOM integration checks now exercise portrait mouseenter/mouseleave in both layouts, redraw cleanup, canvas teardown and player visibility restrictions. All 22 Node tests pass. Live Foundry test remains pending.
+
 - Unreleased: portrait hover in full and mini views uses native Token hover handlers. Automated checks cover cleanup, existing hover, stale combat, missing/deleted tokens, scene and player visibility restrictions. Live Foundry hover test pending.
 
 - 2026-11-22: Daniel confirmed all suggested 2.0.0 practical checks (double-click sheets, image source, separate start visibility, turn progression, context menu and initiative buttons). Individual portrait overrides and configurable HP thresholds are new for unreleased 2.1.0 and need a final live check.

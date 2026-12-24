@@ -15,7 +15,7 @@ test("Steuerung liegt außerhalb der Avatare; SL-Balken sind abschaltbar", async
   const hooks = new Map(), settings = new Map();
   globalThis.document = { createElement: tag => new Element(tag), body: new Element("body"), addEventListener() {} };
   globalThis.innerWidth = 1200; globalThis.innerHeight = 800;
-  globalThis.Hooks = { once: (name, fn) => hooks.set(name, fn), on() {} };
+  globalThis.Hooks = { once: (name, fn) => hooks.set(name, fn), on: (name, fn) => hooks.set(name, fn) };
   globalThis.requestAnimationFrame = callback => callback();
   const actor = { testUserPermission: () => true, system: { attributes: { hp: { value: 5, max: 10 } } } };
   const c = { id: "a", name: "Amiel", actor };
@@ -109,6 +109,29 @@ test("Steuerung liegt außerhalb der Avatare; SL-Balken sind abschaltbar", async
   c.token = { parent: { id: "scene" }, object: { center: { x: 20, y: 30 }, isVisible: true } };
   game.combat.combatants = new Map([[c.id, c]]);
   globalThis.canvas = { ready: true, scene: { id: "scene" }, ping: async () => {} };
+  // Exercise actual portrait listeners in both layouts, including redraw cleanup.
+  let hoverIn = 0, hoverOut = 0;
+  c.token.object._onHoverIn = () => { hoverIn++; };
+  c.token.object._onHoverOut = () => { hoverOut++; };
+  for (const collapsed of [false, true]) {
+    await game.settings.set("rpg-suite-combat-carousel", "collapsed", collapsed);
+    const portrait = () => find(collapsed ? "rsc-compact-frame" : "rsc-card")[0];
+    const before = hoverIn;
+    portrait().mouseenter({ type: "mouseenter" });
+    assert.equal(hoverIn, before + 1);
+    portrait().mouseleave({ type: "mouseleave" });
+    assert.equal(hoverIn, hoverOut);
+    portrait().mouseenter({ type: "mouseenter" });
+    settings.get("collapsed").onChange();
+    assert.equal(hoverIn, hoverOut);
+    game.user.isGM = false; c.token.object.isVisible = false;
+    portrait().mouseenter({ type: "mouseenter" });
+    assert.equal(hoverIn, before + 2);
+    game.user.isGM = true; c.token.object.isVisible = true;
+  }
+  find("rsc-compact-frame")[0].mouseenter({ type: "mouseenter" });
+  hooks.get("canvasTearDown")();
+  assert.equal(hoverIn, hoverOut);
   let hiddenToggles = 0;
   globalThis.ui = { combat: { _onToggleHidden: async () => hiddenToggles++ } };
   settings.get("collapsed").onChange();
