@@ -1,6 +1,7 @@
 import { canEndTurn, carouselRows, healthState, healthThresholds, hasHealthOverlay } from "./model.js";
 import { t, localizeModuleSettings } from "./i18n.js";
 import { createPortraitHover } from "./portrait-hover.js";
+import { maskTrackerNames, nameIsHidden } from "./name-visibility.js";
 import { contextActions, runContextAction, openCombatantSheet, portraitMenuOptions, addPortraitMenuEntries } from "./context-actions.js";
 
 const ID = "rpg-suite-combat-carousel";
@@ -60,7 +61,9 @@ function bindContextMenu(element, combat, portrait) {
     if (busy || game.combat?.id !== combat.id) return;
     const combatant = combat.combatants.get(portrait.id);
     const canvas = globalThis.canvas;
-    const actions = contextActions(combatant, game.user, canvas);
+    const hiddenName = nameIsHidden(combatant, game.settings.get(ID, "hideNPCNames"));
+    const actions = contextActions(combatant, game.user, canvas)
+      .filter(action => action !== (hiddenName ? "hideName" : "revealName"));
     if (!actions.length) return;
     const menu = el("nav", "rsc-context-menu"); contextMenu = menu;
     menu.setAttribute("role", "menu"); menu.setAttribute("aria-label", portrait.name);
@@ -110,7 +113,7 @@ function render() {
   root = el("section", "rsc-carousel"); root.id = ID;
   root.setAttribute("aria-label", t("Order"));
   root.style.setProperty("--rsc-size", `${game.settings.get(ID, "portraitSize")}px`);
-  const rows = carouselRows(combat, game.user, t, game.settings.get(ID, "playersOnly"), game.settings.get(ID, "imageSource"));
+  const rows = carouselRows(combat, game.user, t, game.settings.get(ID, "playersOnly"), game.settings.get(ID, "imageSource"), game.settings.get(ID, "hideNPCNames"));
   const showHealth = game.user.isGM && game.settings.get(ID, "showHealthBars");
   const thresholds = healthThresholds({ orange: game.settings.get(ID, "healthOrange"), red: game.settings.get(ID, "healthRed"), overlay: game.settings.get(ID, "healthOverlay") });
   const collapsed = game.settings.get(ID, "collapsed");
@@ -216,9 +219,11 @@ Hooks.once("init", () => {
   game.settings.register(ID, "enabled", { name: t("EnabledName"), scope: "client", config: true, type: Boolean, default: true, onChange: schedule });
   game.settings.register(ID, "portraitSize", { name: t("SizeName"), scope: "client", config: true, type: Number, default: 88, range: { min: 56, max: 144, step: 8 }, onChange: schedule });
   localizeModuleSettings(game);
+  game.settings.register(ID, "hideNPCNames", { name: t("HideNPCNames"), hint: t("HideNPCNamesHint"), scope: "world", config: true, restricted: true, type: Boolean, default: false, onChange: () => { schedule(); ui.combat?.render(false); ui.combat?.popout?.render(false); } });
 });
 Hooks.once("ready", () => {
   localizeModuleSettings(game);
+  Hooks.on("renderCombatTracker", (application, html) => maskTrackerNames(application, html, game, t));
   Hooks.on("getCombatantContextOptions", (application, entries) => addPortraitMenuEntries(application, entries, {
     game, translate: t, onError: error => { console.error(ID, error); ui.notifications.error(t("ActionFailed")); }
   }));

@@ -64,7 +64,12 @@ export const catalogs = {
     "SCC.FrameOrnate": "Rahmen: Arkan (verziert)",
     "SCC.FrameAlly": "Rahmen: Verbündeter (grün)",
     "SCC.FrameEnemy": "Rahmen: Gegner (rot)",
-    "SCC.FrameBoss": "Rahmen: Boss (Rot und Gold)"
+    "SCC.FrameBoss": "Rahmen: Boss (Rot und Gold)",
+    "SCC.UnknownCreature": "Unbekannte Kreatur",
+    "SCC.RevealName": "Namen aufdecken",
+    "SCC.HideName": "Namen verbergen",
+    "SCC.HideNPCNames": "NSC-Namen für Spieler verbergen",
+    "SCC.HideNPCNamesHint": "Verbirgt NSC-Namen im Carousel und Kampf-Reiter. Die SL sieht weiterhin die echten Namen und kann einzelne Namen per Rechtsklick aufdecken. Canvas und Chat werden nicht geändert."
   },
   "en": {
     "SCC.Order": "Combat order",
@@ -130,6 +135,11 @@ export const catalogs = {
     "SCC.FrameOrnate": "Frame: Arcane (ornate)",
     "SCC.FrameAlly": "Frame: Ally (green)",
     "SCC.FrameEnemy": "Frame: Enemy (red)",
-    "SCC.FrameBoss": "Frame: Boss (red and gold)"
+    "SCC.FrameBoss": "Frame: Boss (red and gold)",
+    "SCC.UnknownCreature": "Unknown creature",
+    "SCC.RevealName": "Reveal name",
+    "SCC.HideName": "Hide name",
+    "SCC.HideNPCNames": "Hide NPC names from players",
+    "SCC.HideNPCNamesHint": "Hide NPC names in the carousel and Combat Tracker. GMs retain real names and can reveal individual names via right-click. Canvas and chat are unchanged."
   }
 };

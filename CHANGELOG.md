@@ -1,3 +1,8 @@
+# Simple Combat Carousel 2.4.0 — Unreleased / Noch nicht veröffentlicht
+
+- Optional world setting hides NPC names from players in the carousel (both views) and standard Combat Tracker, including displayed tooltip/alt/ARIA labels. GMs retain the original names. GM right-click can reveal or hide an individual participant's name using combatant flags. Actor/token names, canvas labels and chat remain unchanged.
+- Optionale Welteinstellung verbirgt NSC-Namen für Spieler im Carousel und Kampf-Reiter; SL-Rechtsklick deckt einzelne Namen auf oder verbirgt sie wieder. Spielleitung sieht weiterhin die Originalnamen. Keine Änderungen an Canvas-Beschriftungen oder Chat. Standard ausgeschaltet.
+
 # Simple Combat Carousel 2.3.0
 
 Released / Veröffentlicht: 2026-12-24.

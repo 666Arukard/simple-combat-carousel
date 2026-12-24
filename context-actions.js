@@ -1,4 +1,5 @@
 import { portraitPreferences } from "./model.js";
+import { isNPC, NAME_SCOPE, nameIsHidden } from "./name-visibility.js";
 
 export const FRAME_ACTIONS = { frameNone: "none", frameOrnate: "ornate", frameAlly: "ally", frameEnemy: "enemy", frameBoss: "boss" };
 export const PORTRAIT_ACTIONS = ["sourceDefault", "sourceAvatar", "sourceToken", ...Object.keys(FRAME_ACTIONS)];
@@ -9,6 +10,8 @@ export function portraitMenuOptions(combatant) {
     sourceDefault: ["SourceDefault", "fa-solid fa-rotate-left", preferences.source === "default"],
     sourceAvatar: ["SourceAvatar", "fa-solid fa-user", preferences.source === "avatar"],
     sourceToken: ["SourceToken", "fa-solid fa-circle-user", preferences.source === "token"],
+    revealName: ["RevealName", "fa-solid fa-eye"],
+    hideName: ["HideName", "fa-solid fa-eye-slash"],
     ...Object.fromEntries(Object.entries(FRAME_ACTIONS).map(([action, frame]) =>
       [action, [action[0].toUpperCase() + action.slice(1), frame === "boss" ? "fa-solid fa-crown" : "fa-solid fa-image", preferences.frame === frame]]))
   };
@@ -27,6 +30,20 @@ export function addPortraitMenuEntries(application, menuItems, { game, translate
         const c = resolve(element);
         if (!c || !game.user.isGM) return;
         try { await applyPortraitAction(action, c, game.user); }
+        catch (error) { onError(error); }
+      }
+    });
+  }
+  for (const [action, reveal, label] of [["revealName", true, "RevealName"], ["hideName", false, "HideName"]]) {
+    menuItems.push({ name: translate(label), icon: '<i class="fa-solid fa-eye"></i>',
+      condition: element => {
+        const c = resolve(element);
+        return game.user.isGM && isNPC(c) && nameIsHidden(c, game.settings.get(NAME_SCOPE, "hideNPCNames")) === reveal;
+      },
+      callback: async element => {
+        const c = resolve(element);
+        if (!game.user.isGM || !isNPC(c)) return;
+        try { await c.setFlag(NAME_SCOPE, "nameRevealed", reveal); }
         catch (error) { onError(error); }
       }
     });
@@ -70,6 +87,7 @@ export function contextActions(combatant, user, canvas) {
   const actions = user.isGM ? ["hidden", "defeated"] : [];
   if (pingToken(combatant, user, canvas)) actions.push("ping");
   if (user.isGM) actions.push(...PORTRAIT_ACTIONS);
+  if (user.isGM && isNPC(combatant)) actions.push("revealName", "hideName");
   return actions;
 }
 
@@ -79,6 +97,10 @@ export async function runContextAction(action, combatId, combatantId, { game, ca
   if (combat?.id !== combatId) return false;
   const combatant = combat.combatants.get(combatantId);
   if (!contextActions(combatant, game.user, canvas).includes(action)) return false;
+  if (action === "revealName" || action === "hideName") {
+    await combatant.setFlag(NAME_SCOPE, "nameRevealed", action === "revealName");
+    return true;
+  }
   if (PORTRAIT_ACTIONS.includes(action)) return applyPortraitAction(action, combatant, game.user);
   if (action === "ping") return canvas.ping(pingToken(combatant, game.user, canvas).center);
   // Foundry V14 handlers retain the sidebar's token/status synchronization.

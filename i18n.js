@@ -32,6 +32,7 @@ export function localizeModuleSettings(currentGame) {
     onlyStarted: ["PlayersStartedName", "PlayersStartedHint"],
     gmOnlyStarted: ["GMStartedName", "GMStartedHint"],
     playersOnly: ["PlayersOnlyName", "PlayersOnlyHint"],
+    hideNPCNames: ["HideNPCNames", "HideNPCNamesHint"],
     collapsed: ["CollapsedName", "CollapsedHint"],
     showHealthBars: ["HealthName", "HealthHint"],
     enabled: ["EnabledName"], portraitSize: ["SizeName"]

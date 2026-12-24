@@ -1,5 +1,7 @@
 # Verification record
 
+- Prepared 2.4.0: 24 Node tests pass, including NPC masking, per-participant reveal/hide, GM/PC exceptions, unauthorized actions and standard tracker DOM tooltip/alt/ARIA redaction. Live Foundry test pending in carousel full/mini views and standard/popped-out tracker. This is display masking, not a document-access restriction; canvas and chat names are outside scope.
+
 - 2026-12-24: Prepared 2.3.0 for testing. DOM integration checks now exercise portrait mouseenter/mouseleave in both layouts, redraw cleanup, canvas teardown and player visibility restrictions. All 22 Node tests pass. Live Foundry test remains pending.
 
 - Unreleased: portrait hover in full and mini views uses native Token hover handlers. Automated checks cover cleanup, existing hover, stale combat, missing/deleted tokens, scene and player visibility restrictions. Live Foundry hover test pending.

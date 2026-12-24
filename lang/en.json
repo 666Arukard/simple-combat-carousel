@@ -62,5 +62,10 @@
   "SCC.FrameOrnate": "Frame: Arcane (ornate)",
   "SCC.FrameAlly": "Frame: Ally (green)",
   "SCC.FrameEnemy": "Frame: Enemy (red)",
-  "SCC.FrameBoss": "Frame: Boss (red and gold)"
+  "SCC.FrameBoss": "Frame: Boss (red and gold)",
+  "SCC.UnknownCreature": "Unknown creature",
+  "SCC.RevealName": "Reveal name",
+  "SCC.HideName": "Hide name",
+  "SCC.HideNPCNames": "Hide NPC names from players",
+  "SCC.HideNPCNamesHint": "Hide NPC names in the carousel and Combat Tracker. GMs retain real names and can reveal individual names via right-click. Canvas and chat are unchanged."
 }

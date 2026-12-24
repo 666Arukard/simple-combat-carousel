@@ -62,5 +62,10 @@
   "SCC.FrameOrnate": "Rahmen: Arkan (verziert)",
   "SCC.FrameAlly": "Rahmen: Verbündeter (grün)",
   "SCC.FrameEnemy": "Rahmen: Gegner (rot)",
-  "SCC.FrameBoss": "Rahmen: Boss (Rot und Gold)"
+  "SCC.FrameBoss": "Rahmen: Boss (Rot und Gold)",
+  "SCC.UnknownCreature": "Unbekannte Kreatur",
+  "SCC.RevealName": "Namen aufdecken",
+  "SCC.HideName": "Namen verbergen",
+  "SCC.HideNPCNames": "NSC-Namen für Spieler verbergen",
+  "SCC.HideNPCNamesHint": "Verbirgt NSC-Namen im Carousel und Kampf-Reiter. Die SL sieht weiterhin die echten Namen und kann einzelne Namen per Rechtsklick aufdecken. Canvas und Chat werden nicht geändert."
 }

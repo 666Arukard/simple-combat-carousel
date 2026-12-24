@@ -68,7 +68,7 @@ test("Combat-Reiter-Menü nutzt den angezeigten Kampf, prüft erneut Rechte und 
   f.game.combat = { id: "different", combatants: new Map() };
   const items = [];
   addPortraitMenuEntries({ viewed }, items, { game: f.game, translate: k => k, onError: e => { throw e; } });
-  assert.equal(items.length, 8);
+  assert.equal(items.length, 10);
   const entry = { dataset: { combatantId: "a" } };
   assert.equal(items[1].condition(entry), true);
   await items[1].callback(entry);
